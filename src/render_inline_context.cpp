@@ -408,20 +408,22 @@ litehtml::pixel_t litehtml::render_item_inline_context::new_box(const line_box_i
 
     // An inside marker is the first inline box of the first line, so its space is reserved at the
     // inline-start edge: the left edge for LTR and the right edge for RTL.
-    const auto    direction  = src_el()->css().get_direction();
-    const bool    rtl        = direction == css_direction_rtl;
-    const pixel_t line_left  = new_pos.left + text_indent + (rtl ? 0_px : first_line_margin);
-    const pixel_t line_right = new_pos.left + new_pos.width - (rtl ? first_line_margin : 0_px);
+    const auto    direction    = src_el()->css().get_direction();
+    const bool    rtl          = direction == css_direction_rtl;
+    const pixel_t line_left    = new_pos.left + text_indent + (rtl ? 0_px : first_line_margin);
+    const pixel_t line_right   = new_pos.left + new_pos.width - (rtl ? first_line_margin : 0_px);
+    const bool    use_ellipsis =
+        css().get_text_overflow() == text_overflow_ellipsis && css().get_overflow_x() != overflow_visible;
 
     if(m_line_pool.empty())
     {
         m_line_boxes.emplace_back(new_pos.top, line_left, line_right, css().line_height(), css().get_font_metrics(),
-                                  css().get_text_align(), src_el()->get_document()->mode(), direction);
+                                  css().get_text_align(), src_el()->get_document()->mode(), direction, use_ellipsis);
     } else
     {
         line_box& line = m_line_pool.back();
         line.reset(new_pos.top, line_left, line_right, css().line_height(), css().get_font_metrics(),
-                   css().get_text_align(), src_el()->get_document()->mode(), direction);
+                   css().get_text_align(), src_el()->get_document()->mode(), direction, use_ellipsis);
         m_line_boxes.push_back(std::move(line));
         m_line_pool.pop_back();
     }
