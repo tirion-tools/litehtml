@@ -409,6 +409,7 @@ void litehtml::el_text::draw(uint_ptr hdc, pixel_t x, pixel_t y, const position*
         }
     }
 
+    const std::string& text_to_draw = ri->ellipsis_text() ? *ri->ellipsis_text() : display_text();
     const auto& text_shadows = el_parent->css().get_text_shadows();
     auto draw_slice = [&](const char* slice_text, position pos, css_direction text_direction) {
         pos.x += x;
@@ -486,8 +487,7 @@ void litehtml::el_text::draw(uint_ptr hdc, pixel_t x, pixel_t y, const position*
         }
         return;
     }
-
-    draw_slice(full_text.c_str(), ri->pos(), ri->text_direction());
+    draw_slice(text_to_draw.c_str(), ri->pos(), ri->text_direction());
 }
 
 std::string litehtml::el_text::dump_get_name()

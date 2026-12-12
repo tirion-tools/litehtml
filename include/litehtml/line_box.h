@@ -169,6 +169,7 @@ namespace litehtml
         pixel_t           m_baseline;
         text_align        m_text_align;
         css_direction     m_direction;
+        bool              m_ellipsis;
         document_mode     m_mode;
         pixel_t           m_min_width;
         bool              m_has_cloned_inlines = false;
@@ -180,7 +181,8 @@ namespace litehtml
 
       public:
         line_box(pixel_t top, pixel_t left, pixel_t right, const css_line_height_t& line_height, const font_metrics& fm,
-                 text_align align, document_mode mode, css_direction dir = css_direction_ltr) :
+                 text_align align, document_mode mode, css_direction dir = css_direction_ltr,
+                 bool ellipsis = false) :
             m_top(top),
             m_left(left),
             m_right(right),
@@ -191,6 +193,7 @@ namespace litehtml
             m_baseline(0),
             m_text_align(align),
             m_direction(dir),
+            m_ellipsis(ellipsis),
             m_mode(mode),
             m_min_width(0)
         {
@@ -199,7 +202,7 @@ namespace litehtml
         // Prepares a reused line box for a new line while keeping the item storage it already owns.
         void reset(pixel_t top, pixel_t left, pixel_t right, const css_line_height_t& line_height,
                    const font_metrics& fm, text_align align, document_mode mode,
-                   css_direction dir = css_direction_ltr)
+                   css_direction dir = css_direction_ltr, bool ellipsis = false)
         {
             m_top                 = top;
             m_left                = left;
@@ -211,6 +214,7 @@ namespace litehtml
             m_baseline            = 0_px;
             m_text_align          = align;
             m_direction           = dir;
+            m_ellipsis            = ellipsis;
             m_mode                = mode;
             m_min_width           = 0_px;
             m_has_cloned_inlines  = false;
